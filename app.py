@@ -1,7 +1,14 @@
+from pathlib import Path
 from flask import Flask, make_response, render_template
 import requests
 
-app = Flask(__name__)
+BASE_DIR = Path(__file__).resolve().parent
+
+app = Flask(
+    __name__,
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "static"),
+)
 
 QUOTE_API_URL = "https://dummyjson.com/quotes/random"
 
