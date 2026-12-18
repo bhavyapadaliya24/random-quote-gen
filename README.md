@@ -27,8 +27,6 @@
 
 ```text
 random-quote-gen/
-├── api/
-│   └── index.py          # Vercel serverless entrypoint importing Flask app
 ├── static/
 │   ├── css/
 │   │   └── style.css     # Dark emerald & light theme tokens, responsive grid
@@ -36,9 +34,9 @@ random-quote-gen/
 │       └── main.js       # Theme toggle, clipboard copy, X share, shortcuts
 ├── templates/
 │   └── index.html        # Jinja2 template rendered by GET /
-├── app.py                # Flask application & DummyJSON integration
+├── app.py                # Flask application & Vercel entrypoint
 ├── requirements.txt      # Python dependencies for local & Vercel builds
-├── vercel.json           # Vercel rewrite routing all traffic to /api/index
+├── vercel.json           # Vercel config routing all traffic to app.py
 └── .gitignore            # Excludes __pycache__, virtualenvs, and secrets
 ```
 
@@ -72,7 +70,7 @@ This project is preconfigured for zero friction **Vercel** deployment directly f
 1. Push your repository to GitHub (`main` branch).
 2. Log in to [Vercel](https://vercel.com/) and click **Add New... -> Project**.
 3. Import **`bhavyapadaliya24/random-quote-gen`** from your GitHub account.
-4. Keep the default project settings (Vercel automatically reads `requirements.txt`, `vercel.json`, and `api/index.py`).
+4. Keep the default project settings (Vercel automatically reads `requirements.txt`, `vercel.json`, and `app.py`).
 5. Click **Deploy**. Every future push to `main` automatically triggers a fresh Vercel production deployment.
 
 ---
